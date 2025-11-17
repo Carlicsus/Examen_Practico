@@ -1,30 +1,66 @@
 import 'package:go_router/go_router.dart';
+import 'package:flutter/material.dart';
 
 import 'package:cinemapedia_220526/presentation/screens/screens.dart';
+import 'package:cinemapedia_220526/presentation/screens/series/series_screen.dart';
 
 final appRouter = GoRouter(
   initialLocation: '/splash',
+
   routes: [
 
+    /// ———————————————— SPLASH SCREEN ————————————————
     GoRoute(
       path: '/splash',
-      builder: (context, state) => const AnimatedSplashScreen(),
+      builder: (_, __) => const AnimatedSplashScreen(),
     ),
 
-    // LANDING PROGRESIVO
+    /// ———————————————— LOADER PROGRESIVO ————————————————
     GoRoute(
       path: '/landing',
-      builder: (context, state) => const LandingScreen(),
+      builder: (_, __) => const LandingScreen(),
     ),
 
-    // HOME FINAL
+    /// ———————————————— HOME (PELÍCULAS) ————————————————
     GoRoute(
       path: '/home',
       name: HomeScreen.name,
-      builder: (context, state) => const HomeScreen(),
+      builder: (_, __) => const HomeScreen(),
     ),
 
+    /// ———————————————— SERIES SCREEN ————————————————
+    GoRoute(
+      path: '/series',
+      name: 'series-screen',
+      builder: (_, __) => const SeriesScreen(),
+    ),
 
-
-  ]
+    /// ———————————————— FAVORITOS (Vacía por ahora) ————————————————
+    GoRoute(
+      path: '/favorites',
+      name: 'favorites-screen',
+      builder: (_, __) => const _EmptyFavoritesScreen(),
+    ),
+  ],
 );
+
+
+
+/// ———————————————————————————————
+///  Pantalla Temporal para "Favoritas"
+/// ———————————————————————————————
+class _EmptyFavoritesScreen extends StatelessWidget {
+  const _EmptyFavoritesScreen();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Scaffold(
+      body: Center(
+        child: Text(
+          "No hay favoritas todavía",
+          style: TextStyle(fontSize: 20),
+        ),
+      ),
+    );
+  }
+}
