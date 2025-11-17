@@ -3,6 +3,7 @@ import 'package:cinemapedia_220526/presentation/providers/movies/movies_provider
 import 'package:cinemapedia_220526/presentation/widgets/widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 
 class HomeScreen extends StatelessWidget {
   static const name = 'home-screen';
@@ -43,8 +44,14 @@ class _HomeViewState extends ConsumerState<_HomeView> {
     final slideShowMovies =ref.watch(movieSlideShowProvider);
     final popular= ref.watch(popularMoviesProvider);
     final upComing= ref.watch(upComingMoviesProvider);
+    final currentMonth = DateTime.now().month;
+    final filteredUpcoming = upComing
+        .where((movie) => movie.releaseDate.month == currentMonth)
+        .toList();
     final topRated= ref.watch(topRatedMoviesProvider);
     final mexicans= ref.watch(mexicanMoviesProvider);
+    final sortedMexicans = [...mexicans]
+      ..sort((a, b) => b.releaseDate.compareTo(a.releaseDate));
 
     return SingleChildScrollView(
       child: Column(
@@ -56,7 +63,7 @@ class _HomeViewState extends ConsumerState<_HomeView> {
           MovieHorizontalListview(
           movies: nowPlaying,
           title: 'En cines',
-          subTitle: 'Miercoles 22 de octubre',
+          subTitle: DateFormat('dd-MMMM-yyyy', 'es_MX').format(DateTime.now()),
           loadNextPage: (){
             //print('Evebto lananzod por listern horizomtal');
             ref.read(nowPlayingMoviesProvider.notifier).loadNextPage();
@@ -64,9 +71,10 @@ class _HomeViewState extends ConsumerState<_HomeView> {
           ),
       
            MovieHorizontalListview(
-          movies: upComing,
+          movies: filteredUpcoming,
           title: 'proximamete',
-          subTitle: 'este mes',
+          subTitle: DateFormat('MMMM', 'es_MX').format(DateTime.now()),
+          isUpcoming: true,   
           loadNextPage: (){
             //print('Evebto lananzod por listern horizomtal');
             ref.read(upComingMoviesProvider.notifier).loadNextPage();
@@ -77,8 +85,7 @@ class _HomeViewState extends ConsumerState<_HomeView> {
       
             MovieHorizontalListview(
           movies: popular,
-          title: 'populares',
-          subTitle: 'la proxima semana',
+          title: 'Populares',
           loadNextPage: (){
             //print('Evebto lananzod por listern horizomtal');
             ref.read(popularMoviesProvider.notifier).loadNextPage();
@@ -96,9 +103,9 @@ class _HomeViewState extends ConsumerState<_HomeView> {
           ),
       
             MovieHorizontalListview(
-          movies: mexicans,
+          movies: sortedMexicans,
           title: 'mexicanas',
-          subTitle: 'la proxima semana',
+          showReleaseDate: true, 
           loadNextPage: (){
             //print('Evebto lananzod por listern horizomtal');
             ref.read(mexicanMoviesProvider.notifier).loadNextPage();

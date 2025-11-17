@@ -34,5 +34,10 @@ class MovieRepositoryImpl extends MoviesRepository {
     return datasource.getMexicanMovies(page: page);
   }
 
+  @override
+  Future<String> getMovieCertification({int movieId = 1}) {
+    return datasource.getMovieCertification(movieId:movieId);
+  }
+
 
 }

@@ -2,12 +2,15 @@ import 'package:animate_do/animate_do.dart';
 import 'package:cinemapedia_220526/domain/entities/movie.dart';
 import 'package:flutter/material.dart';
 import 'package:cinemapedia_220526/config/helpers/human_formats.dart';
+import 'package:intl/intl.dart';
 
 class MovieHorizontalListview extends StatefulWidget {
   final List<Movie> movies;
   final String? title;
   final String? subTitle;
   final VoidCallback? loadNextPage;
+  final bool? isUpcoming;
+  final bool? showReleaseDate;
 
   const MovieHorizontalListview({
     super.key,
@@ -15,6 +18,8 @@ class MovieHorizontalListview extends StatefulWidget {
     this.title,
     this.subTitle,
     this.loadNextPage,
+    this.isUpcoming = false,
+    this.showReleaseDate = false,
   });
 
   @override
@@ -62,7 +67,11 @@ class _MovieHorizontalListviewState extends State<MovieHorizontalListview> {
               scrollDirection: Axis.horizontal,
               physics: const BouncingScrollPhysics(),
               itemBuilder: (context, index) {
-                return _Slide(movie: widget.movies[index]);
+                return _Slide(
+                  movie: widget.movies[index],
+                  isUpcoming: widget.isUpcoming ?? false,
+                  showReleaseDate: widget.showReleaseDate ?? false,
+                );
               },
             ),
           ),
@@ -74,7 +83,14 @@ class _MovieHorizontalListviewState extends State<MovieHorizontalListview> {
 
 class _Slide extends StatelessWidget {
   final Movie movie;
-  const _Slide({required this.movie});
+  final bool isUpcoming;
+  final bool showReleaseDate;
+
+  const _Slide({
+    required this.movie,
+    required this.isUpcoming,
+    required this.showReleaseDate,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -112,26 +128,35 @@ class _Slide extends StatelessWidget {
             width: 150,
             child: Text(movie.title, maxLines: 2, style: textStyles.titleSmall),
           ),
-          SizedBox(
-            width: 150,
-            child: Row(
-              children: [
-                Icon(Icons.star_half_outlined, color: Colors.yellow.shade800),
-                const SizedBox(width: 3),
-                Text(
-                  '${movie.voteAverage}',
-                  style: textStyles.bodyMedium?.copyWith(
-                    color: Colors.yellow.shade800,
-                  ),
-                ),
-                const Spacer(),
-                Text(
-                  HumanFormats.number(movie.popularity),
-                  style: textStyles.bodySmall,
-                ),
-              ],
+          if (showReleaseDate)
+            Text(
+              DateFormat('dd MMM yyyy', 'es_MX').format(movie.releaseDate),
+              style: textStyles.bodySmall?.copyWith(
+                color: Colors.grey.shade400,
+                fontSize: 12,
+              ),
             ),
-          ),
+          if (!isUpcoming)
+            SizedBox(
+              width: 150,
+              child: Row(
+                children: [
+                  Icon(Icons.star_half_outlined, color: Colors.yellow.shade800),
+                  const SizedBox(width: 3),
+                  Text(
+                    '${movie.voteAverage}',
+                    style: textStyles.bodyMedium?.copyWith(
+                      color: Colors.yellow.shade800,
+                    ),
+                  ),
+                  const Spacer(),
+                  Text(
+                    HumanFormats.number(movie.popularity),
+                    style: textStyles.bodySmall,
+                  ),
+                ],
+              ),
+            ),
         ],
       ),
     );

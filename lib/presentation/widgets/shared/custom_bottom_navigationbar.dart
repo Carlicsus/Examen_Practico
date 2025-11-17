@@ -12,7 +12,7 @@ class CustomBottomNavigationbar extends StatelessWidget {
           label: 'Inicio'),
            BottomNavigationBarItem(
           icon: Icon(Icons.label_outline),
-          label: 'Categorias'),
+          label: 'Series'),
            BottomNavigationBarItem(
           icon: Icon(Icons.favorite_outline),
           label: 'Favoritas'),
