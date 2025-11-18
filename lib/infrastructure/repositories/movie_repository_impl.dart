@@ -39,5 +39,10 @@ class MovieRepositoryImpl extends MoviesRepository {
     return datasource.getMovieCertification(movieId:movieId);
   }
 
+  @override
+  Future<List<Movie>> searchMovies(String query) {
+    return datasource.searchMovies(query);
+  }
+
 
 }
