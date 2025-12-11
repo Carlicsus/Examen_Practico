@@ -10,5 +10,6 @@ abstract class MoviesRepository {
   Future<List<Movie>> getMexicanMovies({ int page = 1 });
   Future<String> getMovieCertification({int movieId});
   Future<List<Movie>> searchMovies(String query);
+  Future<Movie> getMovieById( String id );
 
 }
