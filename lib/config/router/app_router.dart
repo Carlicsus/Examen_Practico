@@ -44,6 +44,17 @@ final appRouter = GoRouter(
       path: '/series',
       name: 'series-screen',
       builder: (_, __) => const SeriesScreen(),
+      // routes: [
+      //    GoRoute(
+      //     path: '/info/:id',
+      //     name: MovieScreen.name,
+      //     builder: (context, state) {
+      //       final movieId = state.pathParameters['id'] ?? 'no-id';
+
+      //       return MovieScreen( movieId: movieId );
+      //     },
+      //   ),
+      // ]
     ),
 
     /// ———————————————— FAVORITOS (Vacía por ahora) ————————————————
