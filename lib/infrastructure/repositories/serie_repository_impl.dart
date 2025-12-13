@@ -35,7 +35,7 @@ class SerieRepositoryImpl extends SeriesRepository {
   }
 
   @override
-  Future<Serie> getSerieById({String id = '1'}) {
+  Future<Serie> getSerieById(String id ) {
     return datasource.getSerieById(id:id);
   }
 

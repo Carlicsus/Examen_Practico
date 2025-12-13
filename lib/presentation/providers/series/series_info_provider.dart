@@ -1,37 +1,26 @@
-import 'package:cinemapedia_220526/presentation/providers/providers.dart';
-import 'package:cinemapedia_220526/domain/entities/movie.dart';
+import 'package:cinemapedia_220526/domain/entities/series.dart';
+import 'package:cinemapedia_220526/presentation/providers/series/series_repository_provider.dart';
 import 'package:riverpod/legacy.dart';
 
-final movieInfoProvider = StateNotifierProvider<MovieMapNotifier, Map<String, Movie>>((ref) {
-  final movieRepository = ref.watch( movieRepositoryProvider );
-  return MovieMapNotifier(getMovie: movieRepository.getMovieById );
+final seriesInfoProvider = StateNotifierProvider<SerieMapNotifier, Map<String, Serie>>((ref) {
+  final serieRepository = ref.watch(serieRepositoryProvider);
+  return SerieMapNotifier(getSerie: serieRepository.getSerieById);
 });
 
+typedef GetSerieCallback = Future<Serie> Function(String serieId);
 
-/*
-  {
-    '505642': Movie(),
-    '505643': Movie(),
-    '505645': Movie(),
-    '501231': Movie(),
+class SerieMapNotifier extends StateNotifier<Map<String, Serie>> {
+
+  final GetSerieCallback getSerie;
+
+  SerieMapNotifier({
+    required this.getSerie,
+  }) : super({});
+
+  Future<void> loadSerie(String serieId) async {
+    if (state[serieId] != null) return;
+
+    final serie = await getSerie(serieId);  // Cambié el nombre de la función aquí
+    state = {...state, serieId: serie};
   }
-*/
-
-typedef GetMovieCallback = Future<Movie>Function(String movieId);
-
-class MovieMapNotifier extends StateNotifier<Map<String,Movie>> {
-
-  final GetMovieCallback getMovie;
-
-  MovieMapNotifier({
-    required this.getMovie,
-  }): super({});
-
-
-  Future<void> loadMovie( String movieId ) async {
-    if ( state[movieId] != null ) return;
-    final movie = await getMovie( movieId );
-    state = { ...state, movieId: movie };
-  }
-
 }

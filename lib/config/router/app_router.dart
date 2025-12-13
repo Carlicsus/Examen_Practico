@@ -1,3 +1,4 @@
+import 'package:cinemapedia_220526/presentation/screens/series/series_info.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter/material.dart';
 
@@ -44,17 +45,17 @@ final appRouter = GoRouter(
       path: '/series',
       name: 'series-screen',
       builder: (_, __) => const SeriesScreen(),
-      // routes: [
-      //    GoRoute(
-      //     path: '/info/:id',
-      //     name: MovieScreen.name,
-      //     builder: (context, state) {
-      //       final movieId = state.pathParameters['id'] ?? 'no-id';
+      routes: [
+         GoRoute(
+          path: '/info/:id',
+          name: SerieInfoScreen.name,
+          builder: (context, state) {
+            final serieId = state.pathParameters['id'] ?? 'no-id';
 
-      //       return MovieScreen( movieId: movieId );
-      //     },
-      //   ),
-      // ]
+            return SerieInfoScreen( serieId: serieId );
+          },
+        ),
+      ]
     ),
 
     /// ———————————————— FAVORITOS (Vacía por ahora) ————————————————
