@@ -53,6 +53,9 @@ Se realizaron pruebas para verificar que los datos de la película y los actores
 ![Home Screen](./readmeImg/home_screen.jpg)
 ![Detalles Zootopia](./readmeImg/detallesZotopia.jpg)
 ![Actores de Voz Zootopia](./readmeImg/Actores(Voz)Zootopia.jpg)
+![Home Screen Series](./readmeImg/HomeSeries.jpg)
+![Detalles Series](./readmeImg/DetallesSeries.jpg)
+![Actores Series](./readmeImg/ActoresSeries.jpg)
 
 ### Conclusión
 Con esta práctica se integró una nueva funcionalidad al proyecto **Cinemapedia**, mostrando detalles completos de las películas y sus actores. Se utilizó Riverpod para la gestión del estado y GoRouter para la navegación entre pantallas.

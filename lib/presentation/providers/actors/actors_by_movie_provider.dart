@@ -5,7 +5,7 @@ import 'package:riverpod/legacy.dart';
 final actorsByMovieProvider = StateNotifierProvider<ActorsByMovieNotifier, Map<String, List<Actor>>>((ref) {
   final actorsRepository = ref.watch( actorsRepositoryProvider );
   
-  return ActorsByMovieNotifier( getActors: actorsRepository.getActorsBySerie );
+  return ActorsByMovieNotifier( getActors: actorsRepository.getActorsByMovie );
 });
 
 
@@ -18,7 +18,7 @@ final actorsByMovieProvider = StateNotifierProvider<ActorsByMovieNotifier, Map<S
   }
 */
 
-typedef GetActorsCallback = Future<List<Actor>>Function(String serieId);
+typedef GetActorsCallback = Future<List<Actor>>Function(String movieId);
 
 class ActorsByMovieNotifier extends StateNotifier<Map<String,List<Actor>>> {
 
@@ -29,11 +29,11 @@ class ActorsByMovieNotifier extends StateNotifier<Map<String,List<Actor>>> {
   }): super({});
 
 
-  Future<void> loadActors( String serieId ) async {
-    if ( state[serieId] != null ) return;
+  Future<void> loadActors( String movieId ) async {
+    if ( state[movieId] != null ) return;
 
-    final List<Actor> actors = await getActors( serieId );
-    state = { ...state, serieId: actors };
+    final List<Actor> actors = await getActors( movieId );
+    state = { ...state, movieId: actors };
   }
 
 }

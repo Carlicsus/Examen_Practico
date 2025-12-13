@@ -58,11 +58,10 @@ class TmdbSeriesDatasource extends SeriesDatasource {
   }
 
   @override
-  Future<Serie> getSerieById( {String id = '1'} ) async {
+  Future<Serie> getSerieById( String id ) async {
 
-    final response = await dio.get('/movie/$id');
+    final response = await dio.get('/tv/$id');
     if ( response.statusCode != 200 ) throw Exception('Movie with id: $id not found');
-    
     final movieDetails = SerieDetails.fromJson( response.data );
     final Serie movie = SeriesMapper.serieDBToEntity(movieDetails);
     return movie;

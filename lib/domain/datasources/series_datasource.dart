@@ -8,6 +8,6 @@ abstract class SeriesDatasource {
   Future<List<Serie>> getUpcomingSeries({ int page = 1 });
   Future<List<Serie>> getTopRated({ int page = 1 });
   Future<List<Serie>> getMexicanSeries({ int page = 1 });
-  Future<Serie> getSerieById( {String id = '1'} );
+  Future<Serie> getSerieById( String id );
 
 }
